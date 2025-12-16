@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de CSS - Capítulo 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Manual de CSS</h1>
+    <h2 style="color: whitesmoke;">Capítulo 2: Unidades y Pseudoclases</h2>
+    <nav class="toc">
+      <ul>
+        <li><a href="1.html">1</a></li>
+        <li><a href="2.html" class="active">2</a></li>
+        <li><a href="3.html">3</a></li>
+        <li><a href="4.html">4</a></li>
+        <li><a href="5.html">5</a></li>
+        <li><a href="6.html">6</a></li>
+        <li><a href="7.html">7</a></li>
+        <li><a href="8.html">8</a></li>
+        <li><a href="9.html">9</a></li>
+        <li><a href="10.html">10</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== Contenido principal ====== -->
+  <div class="container">
+    <main>
+      <!-- Unidades de Medida -->
+      <section id="unidades">
+        <h2>Unidades de Medida en CSS</h2>
+        <p>En CSS existen unidades absolutas y relativas, y su correcta elección es clave para la accesibilidad y la adaptabilidad.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Sintaxis</th>
+              <th>Visualización</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>font-size: 16px;</code></td><td><p style="font-size:16px;">Texto con 16px.</p></td></tr>
+            <tr><td><code>margin: 10mm;</code></td><td><div style="margin:10mm; background:#e0f2fe;">Bloque con margen de 10mm.</div></td></tr>
+            <tr><td><code>padding: 2em;</code></td><td><div style="padding:2em; background:#fef3c7;">Bloque con padding de 2em.</div></td></tr>
+            <tr><td><code>font-size: 1.5rem;</code></td><td><p style="font-size:1.5rem;">Texto con 1.5rem.</p></td></tr>
+            <tr><td><code>width: 80%;</code></td><td><div style="width:80%; background:#fee2e2;">Bloque al 80% del contenedor.</div></td></tr>
+            <tr><td><code>width: 50vw;</code></td><td><div style="width:50vw; background:#e0f2fe;">Bloque al 50% del viewport.</div></td></tr>
+            <tr><td><code>height: 10vmax;</code></td><td><div style="height:10vmax; background:#fef3c7;">Bloque con altura 10vmax.</div></td></tr>
+            <tr><td><code>width: 20ch;</code></td><td><div style="width:20ch; background:#fee2e2;">Bloque con ancho de 20ch.</div></td></tr>
+            <tr><td><code>height: 2ex;</code></td><td><div style="height:2ex; background:#e0f2fe;">Bloque con altura de 2ex.</div></td></tr>
+          </tbody>
+        </table>
+
+        <div class="note">
+          La utilización de <code>em</code> y <code>rem</code> favorece el diseño web adaptable y accesible, permitiendo a los usuarios escalar la tipografía fácilmente.  
+          Las unidades de viewport son esenciales para diseños responsive.
+        </div>
+      </section>
+
+      <!-- Pseudoclases -->
+      <section id="pseudoclases">
+        <h2>Pseudoclases CSS</h2>
+        <p>Las pseudoclases permiten seleccionar elementos basados en su estado (interacción, ubicación, validación, etc.), sin modificar el HTML.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Sintaxis</th>
+              <th>Visualización</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>a:hover { color: var(--accent); }</code></td><td><a href="#" style="color:#000;">Pasa el mouse por aquí</a></td></tr>
+            <tr><td><code>button:active { background: var(--gold); }</code></td><td><button style="padding:6px;">Haz clic aquí</button></td></tr>
+            <tr><td><code>input:focus { border:2px solid var(--accent); }</code></td><td><input type="text" placeholder="Haz foco aquí"></td></tr>
+            <tr><td><code>li:first-child { font-weight:bold; }</code></td><td><ul><li style="font-weight:bold;">Primer hijo</li><li>Segundo hijo</li></ul></td></tr>
+            <tr><td><code>p:last-child { color: var(--accent-2); }</code></td><td><div><p>Primer párrafo</p><p style="color:var(--accent-2);">Último párrafo</p></div></td></tr>
+            <tr><td><code>tr:nth-child(2n) { background:#f3f4f6; }</code></td><td><table><tr><td>Fila 1</td></tr><tr style="background:#f3f4f6;"><td>Fila 2</td></tr><tr><td>Fila 3</td></tr></table></td></tr>
+            <tr><td><code>button:not(.primario) { background:#fee2e2; }</code></td><td><button class="primario">Primario</button> <button style="background:#fee2e2;">Secundario</button></td></tr>
+            <tr><td><code>input:checked + label { font-weight:bold; }</code></td><td><input type="checkbox" id="chk"><label for="chk">Seleccionado</label></td></tr>
+            <tr><td><code>a:visited { color: purple; }</code></td><td><a href="#">Link visitado</a></td></tr>
+            <tr><td><code>input:disabled { opacity:0.5; }</code></td><td><input type="text" disabled value="Campo deshabilitado"></td></tr>
+            <tr><td><code>input:required { border:2px solid red; }</code></td><td><input type="text" required placeholder="Campo obligatorio"></td></tr>
+            <tr><td><code>div:empty { display:none; }</code></td><td><div></div><p>El div vacío no se muestra.</p></td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip">
+          Las pseudoclases abren la puerta a interfaces ricas en interacción, validación y visualizaciones dinámicas sin JavaScript.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <nav>
+   |   <a href="index.html">Anterior</a>|
+      <a href="2.html">Inicio</a>|
+      <a href="3.html">Siguiente</a>|
+    </nav>
+    <p>© 2025 Manual CSS - Alejandro</p>
+  </footer>
+</body>
+</html>

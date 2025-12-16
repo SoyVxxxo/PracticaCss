@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de CSS - Capítulo 5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Manual de CSS</h1>
+    <h2 style="color: whitesmoke;">Capítulo 5: Propiedades de Texto y Caja</h2>
+    <nav class="toc">
+      <ul>
+        <li><a href="index.html">1</a></li>
+        <li><a href="2.html">2</a></li>
+        <li><a href="3.html">3</a></li>
+        <li><a href="4.html">4</a></li>
+        <li><a href="5.html" class="active">5</a></li>
+        <li><a href="6.html">6</a></li>
+        <li><a href="7.html">7</a></li>
+        <li><a href="8.html">8</a></li>
+        <li><a href="9.html">9</a></li>
+        <li><a href="10.html">10</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== Contenido principal ====== -->
+  <div class="container">
+    <main>
+      <!-- Propiedades de Texto -->
+      <section id="texto">
+        <h2>Propiedades de Texto en CSS</h2>
+        <p>El estilo tipográfico es esencial en la experiencia visual de cualquier web. CSS permite controlar desde familia y tamaño de fuente hasta alineaciones, decoraciones y espaciados.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>font-family</code></td><td><p style="font-family:Arial, sans-serif;">Texto con Arial.</p></td></tr>
+            <tr><td><code>font-size</code></td><td><p style="font-size:1.25rem;">Texto con 1.25rem.</p></td></tr>
+            <tr><td><code>font-weight</code></td><td><p style="font-weight:bold;">Texto en negrita.</p></td></tr>
+            <tr><td><code>font-style</code></td><td><p style="font-style:italic;">Texto en cursiva.</p></td></tr>
+            <tr><td><code>font-variant</code></td><td><p style="font-variant:small-caps;">Texto en versalitas.</p></td></tr>
+            <tr><td><code>font-stretch</code></td><td><p style="font-stretch:expanded;">Texto expandido.</p></td></tr>
+            <tr><td><code>font</code></td><td><p style="font:italic 700 1.25rem/1.4 Helvetica, serif;">Texto con shorthand font.</p></td></tr>
+            <tr><td><code>text-align</code></td><td><p style="text-align:justify;">Texto justificado.</p></td></tr>
+            <tr><td><code>text-transform</code></td><td><p style="text-transform:uppercase;">Texto en mayúsculas.</p></td></tr>
+            <tr><td><code>text-decoration</code></td><td><p style="text-decoration:underline;">Texto subrayado.</p></td></tr>
+            <tr><td><code>text-decoration-color</code></td><td><p style="text-decoration:underline; text-decoration-color:orange;">Subrayado naranja.</p></td></tr>
+            <tr><td><code>text-shadow</code></td><td><p style="text-shadow:2px 2px 12px #888;">Texto con sombra.</p></td></tr>
+            <tr><td><code>letter-spacing</code></td><td><p style="letter-spacing:0.1em;">Espaciado entre letras.</p></td></tr>
+            <tr><td><code>line-height</code></td><td><p style="line-height:1.6;">Texto con altura de línea 1.6.</p></td></tr>
+            <tr><td><code>word-spacing</code></td><td><p style="word-spacing:8px;">Espaciado entre palabras.</p></td></tr>
+            <tr><td><code>direction</code></td><td><p style="direction:rtl;">Texto en dirección RTL.</p></td></tr>
+            <tr><td><code>white-space</code></td><td><p style="white-space:pre-line;">Texto con<br>pre-line.</p></td></tr>
+          </tbody>
+        </table>
+
+        <div class="note">La correcta combinación de estas propiedades eleva la accesibilidad, la estética y la usabilidad de un sitio web.</div>
+      </section>
+
+      <!-- Propiedades de Caja -->
+      <section id="caja">
+        <h2>Propiedades de Caja CSS: El Modelo de Cajas</h2>
+        <p>El modelo de cajas define cómo se calculan y dibujan los elementos: contenido, padding, borde y margen.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>width, height</code></td><td><div style="width:250px; height:100px; background:#e0f2fe;">Caja 250px ancho.</div></td></tr>
+            <tr><td><code>max-width</code></td><td><div style="max-width:100%; background:#fef3c7;">Caja con max-width 100%.</div></td></tr>
+            <tr><td><code>min-height</code></td><td><div style="min-height:120px; background:#fee2e2;">Caja con min-height 120px.</div></td></tr>
+            <tr><td><code>margin</code></td><td><div style="margin:2rem; background:#e0f2fe;">Caja con margen 2rem.</div></td></tr>
+            <tr><td><code>padding</code></td><td><div style="padding:10px 1em; background:#fef3c7;">Caja con padding interno.</div></td></tr>
+            <tr><td><code>border</code></td><td><div style="border:2px solid #333; background:#fff;">Caja con borde.</div></td></tr>
+            <tr><td><code>border-radius</code></td><td><div style="border-radius:8px; background:#e0f2fe; padding:10px;">Caja redondeada.</div></td></tr>
+            <tr><td><code>box-sizing</code></td><td><div style="box-sizing:border-box; width:200px; padding:20px; border:5px solid #333; background:#fef3c7;">Caja con border-box.</div></td></tr>
+            <tr><td><code>box-shadow</code></td><td><div style="box-shadow:0 0 20px #aaa; background:#fff; padding:10px;">Caja con sombra.</div></td></tr>
+            <tr><td><code>outline</code></td><td><div style="outline:2px dotted orange; background:#fee2e2; padding:10px;">Caja con outline.</div></td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip">El uso correcto de <code>box-sizing: border-box</code> es una buena práctica para hacer que padding y border estén incluidos en el tamaño total de la caja, simplificando estructuras responsables.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <nav>
+      | <a href="4.html">Anterior</a> |
+      <a href="5.html">Inicio</a> |
+      <a href="6.html">Siguiente</a> |
+    </nav>
+    <p>© 2025 Manual CSS - Alejandro</p>
+  </footer>
+</body>
+</html>

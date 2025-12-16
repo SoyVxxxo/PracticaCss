@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de CSS - Capítulo 7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Manual de CSS</h1>
+    <h2 style="color: whitesmoke;">Capítulo 7: Interactividad, Propiedades Lógicas y Shorthand</h2>
+ <nav class="toc">
+  <ul>
+    <li><a href="1.html">1</a></li>
+    <li><a href="2.html">2</a></li>
+    <li><a href="3.html">3</a></li>
+    <li><a href="4.html">4</a></li>
+    <li><a href="5.html">5</a></li>
+    <li><a href="6.html">6</a></li>
+    <li><a href="7.html" class="active">7</a></li>
+    <li><a href="8.html">8</a></li>
+    <li><a href="9.html">9</a></li>
+    <li><a href="10.html">10</a></li>
+  </ul>
+</nav>
+
+  </header>
+
+  <!-- ====== Contenido principal ====== -->
+  <div class="container">
+    <main>
+      <!-- Propiedades de Interactividad -->
+      <section id="interactividad">
+        <h2>Propiedades de Interactividad</h2>
+        <p>Estas propiedades mejoran la experiencia de usuario y permiten crear componentes interactivos, accesibles y con control sobre acciones, sin dependencias adicionales de JS.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>cursor</code></td><td><button style="cursor:pointer;">Botón con cursor pointer</button></td></tr>
+            <tr><td><code>pointer-events</code></td><td><div style="pointer-events:none; background:#fef3c7; padding:5px;">Caja sin eventos de ratón</div></td></tr>
+            <tr><td><code>user-select</code></td><td><p style="user-select:none;">Texto no seleccionable.</p></td></tr>
+            <tr><td><code>touch-action</code></td><td><div style="touch-action:pan-y; background:#e0f2fe; padding:5px;">Caja con control táctil pan-y</div></td></tr>
+            <tr><td><code>caret-color</code></td><td><input type="text" placeholder="Escribe aquí" style="caret-color:red;"></td></tr>
+            <tr><td><code>tabindex (HTML)</code></td><td><div tabindex="1" style="background:#fee2e2; padding:5px;">Caja con tabindex=1</div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Propiedades Lógicas -->
+      <section id="logicas">
+        <h2>Propiedades Lógicas CSS</h2>
+        <p>Las propiedades lógicas orientan el diseño y espaciado basándose en el flujo del documento, independientemente de la dirección del idioma, facilitando la internacionalización.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>margin-inline-start</code></td><td><div style="margin-inline-start:2em; background:#e0f2fe; padding:5px;">Caja con margen inline-start</div></td></tr>
+            <tr><td><code>margin-inline-end</code></td><td><div style="margin-inline-end:1em; background:#fef3c7; padding:5px;">Caja con margen inline-end</div></td></tr>
+            <tr><td><code>margin-block-start</code></td><td><div style="margin-block-start:1em; background:#fee2e2; padding:5px;">Caja con margen block-start</div></td></tr>
+            <tr><td><code>margin-block-end</code></td><td><div style="margin-block-end:2em; background:#e0f2fe; padding:5px;">Caja con margen block-end</div></td></tr>
+            <tr><td><code>padding-block</code></td><td><div style="padding-block:1rem; background:#fef3c7;">Caja con padding-block</div></td></tr>
+            <tr><td><code>border-start-start-radius</code></td><td><div style="border-start-start-radius:8px; border:2px solid #333; padding:10px;">Caja con esquina lógica redondeada</div></td></tr>
+          </tbody>
+        </table>
+
+        <div class="note">Su uso es recomendado para sitios con múltiples idiomas y para layouts flexibles.</div>
+      </section>
+
+      <!-- Propiedades Shorthand -->
+      <section id="shorthand">
+        <h2>Propiedades Abreviadas (Shorthand) en CSS</h2>
+        <p>Las propiedades abreviadas optimizan la escritura CSS agrupando varios valores en una sola declaración, mejorando la legibilidad y el mantenimiento.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Shorthand</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>margin</code></td><td><div style="margin:10px 20px 30px 40px; background:#e0f2fe;">Caja con shorthand margin</div></td></tr>
+            <tr><td><code>padding</code></td><td><div style="padding:1em 2em; background:#fef3c7;">Caja con shorthand padding</div></td></tr>
+            <tr><td><code>border</code></td><td><div style="border:1px solid #333; background:#fff; padding:5px;">Caja con shorthand border</div></td></tr>
+            <tr><td><code>background</code></td><td><div style="background:orange url('bg.png') no-repeat; height:60px;">Caja con shorthand background</div></td></tr>
+            <tr><td><code>font</code></td><td><p style="font:italic bold 15px Verdana;">Texto con shorthand font</p></td></tr>
+            <tr><td><code>list-style</code></td><td><ul style="list-style:square inside url('img.png');"><li>Elemento lista</li></ul></td></tr>
+            <tr><td><code>transition</code></td><td><button style="transition:color 0.3s ease;">Botón con shorthand transition</button></td></tr>
+            <tr><td><code>animation</code></td><td><div style="animation:girar 1s infinite alternate; background:#fee2e2; padding:5px;">Caja con shorthand animation</div></td></tr>
+            <tr><td><code>flex</code></td><td><div style="display:flex;"><div style="flex:1 1 50%; background:#e0f2fe;">Item flex shorthand</div></div></td></tr>
+            <tr><td><code>grid</code></td><td><div style="display:grid; grid:auto / auto-flow; background:#fef3c7; padding:5px;">Caja con shorthand grid</div></td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip">El uso inteligente de shorthand simplifica archivos CSS extensos y previene errores de sobrescritura accidentales.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <nav>
+      | <a href="6.html">Anterior</a> |
+      <a href="7.html">Inicio</a> |
+      <a href="8.html">Siguiente</a> |
+    </nav>
+    <p>© 2025 Manual CSS - Alejandro</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de CSS - Capítulo 4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Manual de CSS</h1>
+    <h2 style="color: whitesmoke;">Capítulo 4: Transiciones, Flexbox y Grid</h2>
+    <nav class="toc">
+      <ul>
+        <li><a href="index.html">1</a></li>
+        <li><a href="2.html">2</a></li>
+        <li><a href="3.html">3</a></li>
+        <li><a href="4.html" class="active">4</a></li>
+        <li><a href="5.html">5</a></li>
+        <li><a href="6.html">6</a></li>
+        <li><a href="7.html">7</a></li>
+        <li><a href="8.html">8</a></li>
+        <li><a href="9.html">9</a></li>
+        <li><a href="10.html">10</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== Contenido principal ====== -->
+  <div class="container">
+    <main>
+      <!-- Transiciones -->
+      <section id="transiciones">
+        <h2>Transiciones CSS</h2>
+        <p>Las transiciones permiten animar suavemente el cambio de una o más propiedades CSS cuando ocurre una interacción, como el hover de un botón.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>transition-property</code></td><td><code>transition-property: color;</code></td></tr>
+            <tr><td><code>transition-duration</code></td><td><code>transition-duration: 0.5s;</code></td></tr>
+            <tr><td><code>transition-timing-function</code></td><td><code>ease, linear, steps(3)</code></td></tr>
+            <tr><td><code>transition-delay</code></td><td><code>transition-delay: 0.2s;</code></td></tr>
+          </tbody>
+        </table>
+
+        <pre><code>button {
+  background: #333;
+  color: white;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+button:hover {
+  background: #ff6600;
+  color: #333;
+}</code></pre>
+
+        <div class="tip">Cuando el usuario pasa el ratón sobre el botón, los colores cambian suavemente durante 0.3 segundos.</div>
+      </section>
+
+      <!-- Flexbox -->
+      <section id="flexbox">
+        <h2>Flexbox CSS: Distribución Flexible de Cajas</h2>
+        <p>Flexbox es un modelo de diseño que organiza y alinea elementos en una sola dimensión (horizontal o vertical), adaptándose automáticamente al espacio disponible.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>display</code></td><td><code>display: flex;</code></td></tr>
+            <tr><td><code>flex-direction</code></td><td><code>flex-direction: row;</code></td></tr>
+            <tr><td><code>flex-wrap</code></td><td><code>flex-wrap: wrap;</code></td></tr>
+            <tr><td><code>justify-content</code></td><td><code>justify-content: space-between;</code></td></tr>
+            <tr><td><code>align-items</code></td><td><code>align-items: center;</code></td></tr>
+            <tr><td><code>align-content</code></td><td><code>align-content: stretch;</code></td></tr>
+            <tr><td><code>gap</code></td><td><code>gap: 20px;</code></td></tr>
+            <tr><td><code>flex-grow/shrink</code></td><td><code>flex-grow: 1;</code></td></tr>
+            <tr><td><code>order</code></td><td><code>order: 2;</code></td></tr>
+            <tr><td><code>align-self</code></td><td><code>align-self: flex-end;</code></td></tr>
+          </tbody>
+        </table>
+
+        <pre><code>.contenedor {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: center;
+  align-items: stretch;
+}</code></pre>
+
+        <div class="note">Flexbox facilita la creación de barras de navegación, galerías, dashboards y layouts adaptativos de forma sencilla y robusta.</div>
+      </section>
+
+      <!-- Grid -->
+      <section id="grid">
+        <h2>Grid CSS: Diseño de Dos Dimensiones</h2>
+        <p>El CSS Grid Layout permite crear estructuras bidimensionales complejas (filas y columnas), proporcionando un control preciso sobre posiciones y tamaños.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>display</code></td><td><code>display: grid;</code></td></tr>
+            <tr><td><code>grid-template-columns</code></td><td><code>grid-template-columns: 1fr 2fr;</code></td></tr>
+            <tr><td><code>grid-template-rows</code></td><td><code>grid-template-rows: 200px auto;</code></td></tr>
+            <tr><td><code>gap</code></td><td><code>gap: 15px;</code></td></tr>
+            <tr><td><code>grid-column/row</code></td><td><code>grid-column: 1 / span 2;</code></td></tr>
+            <tr><td><code>grid-template-areas</code></td><td><code>grid-template-areas: ...</code></td></tr>
+            <tr><td><code>justify-items/align-items</code></td><td><code>align-items: center;</code></td></tr>
+            <tr><td><code>justify-content/align-content</code></td><td><code>justify-content: start;</code></td></tr>
+            <tr><td><code>place-items</code></td><td><code>place-items: center;</code></td></tr>
+          </tbody>
+        </table>
+
+        <pre><code>.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto 300px;
+  gap: 20px;
+  grid-template-areas:
+    "header  aside"
+    "main    aside";
+}
+.header { grid-area: header; }
+.main { grid-area: main; }
+.aside { grid-area: aside; }</code></pre>
+
+        <div class="tip">Grid permite diseñar páginas completas y aplicaciones en pocos pasos, siendo clave para layouts adaptativos complejos y mantenibles.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <nav>
+      | <a href="3.html">Anterior</a> |
+      <a href="4.html">Inicio</a> |
+      <a href="5.html">Siguiente</a> |
+    </nav>
+    <p>© 2025 Manual CSS - Alejandro</p>
+  </footer>
+</body>
+</html>

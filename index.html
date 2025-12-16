@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de CSS - Capítulo 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Manual de CSS</h1>
+    <h2 class="titulo-capitulo">Capítulo 1: Fundamentos de CSS</h2>
+    <nav class="toc">
+      <ul>
+        <li><a href="index.html" class="active">1</a></li>
+        <li><a href="2.html">2</a></li>
+        <li><a href="3.html">3</a></li>
+        <li><a href="4.html">4</a></li>
+        <li><a href="5.html">5</a></li>
+        <li><a href="6.html">6</a></li>
+        <li><a href="7.html">7</a></li>
+        <li><a href="8.html">8</a></li>
+        <li><a href="9.html">9</a></li>
+        <li><a href="10.html">10</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== Contenido principal ====== -->
+  <div class="container">
+    <main>
+      <!-- Introducción -->
+      <section id="introduccion">
+        <h2>Introducción</h2>
+        <p>En este capítulo aprenderemos los fundamentos de CSS: cómo aplicar estilos, qué son los selectores y cómo funciona la cascada.</p>
+        <div class="tip">Recuerda: CSS significa <em>Cascading Style Sheets</em>.</div>
+      </section>
+
+      <!-- Selectores -->
+      <section id="selectores">
+        <h2>Selectores CSS: El Primer Paso de la Selección</h2>
+        <p>Los selectores indican al navegador a qué elementos HTML debe aplicar un conjunto de estilos.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Sintaxis</th>
+              <th>Visualización</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>p { color: red; }</code></td><td><p style="color:red;">Este es un párrafo en rojo.</p></td></tr>
+            <tr><td><code>.alert { color: var(--accent); }</code></td><td><p style="color:var(--accent);">Texto con clase <code>alert</code>.</p></td></tr>
+            <tr><td><code>#menu { background: var(--gold); }</code></td><td><div style="background:var(--gold); padding:6px;">Bloque con ID <code>menu</code>.</div></td></tr>
+            <tr><td><code>* { margin:0; }</code></td><td><p style="margin:0;">Todos los elementos sin margen.</p></td></tr>
+            <tr><td><code>ul li { color: var(--accent-2); }</code></td><td><ul style="color:var(--accent-2);"><li>Elemento descendiente</li><li>Otro elemento</li></ul></td></tr>
+            <tr><td><code>nav > ul { background:#e0f2fe; }</code></td><td><nav><ul style="background:#e0f2fe; padding:4px;"><li>Hijo directo</li></ul></nav></td></tr>
+            <tr><td><code>input[type="text"] { border:2px solid var(--accent); }</code></td><td><input type="text" placeholder="Atributo type=text" style="border:2px solid var(--accent);"></td></tr>
+            <tr><td><code>h1 + p { color: green; }</code></td><td><h1>Título</h1><p style="color:green;">Párrafo adyacente en verde.</p></td></tr>
+            <tr><td><code>h2 ~ p { font-style: italic; }</code></td><td><h2>Subtítulo</h2><p style="font-style:italic;">Hermano general en cursiva.</p></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Cascada -->
+      <section id="cascada">
+        <h2>La Cascada y el Orden de Aplicación</h2>
+        <p>El término “cascada” en CSS define el proceso por el cual el navegador decide qué regla se debe aplicar.</p>
+        <table>
+          <thead><tr><th>Sintaxis</th><th>Visualización</th></tr></thead>
+          <tbody>
+            <tr><td><code>p { color: blue; }</code></td><td><p style="color:blue;">Texto en azul.</p></td></tr>
+            <tr><td><code>#principal p { color: green; }</code></td><td><div id="principal"><p style="color:green;">Texto dentro de #principal en verde.</p></div></td></tr>
+            <tr><td><code>p { color: red !important; }</code></td><td><p style="color:red;">Texto forzado en rojo con !important.</p></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Herencia -->
+      <section id="herencia">
+        <h2>Herencia: Propagación Natural de Estilos</h2>
+        <p>Ciertas propiedades CSS se heredan automáticamente desde un elemento padre al hijo.</p>
+        <table>
+          <thead><tr><th>Sintaxis</th><th>Visualización</th></tr></thead>
+          <tbody>
+            <tr><td><code>body { color: #222; }</code></td><td><div style="color:#222;"><p>Texto heredado del body.</p></div></td></tr>
+            <tr><td><code>h1 { color: inherit; }</code></td><td><div style="color:#222;"><h1 style="color:inherit;">Título heredando color del body.</h1></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Especificidad -->
+      <section id="especificidad">
+        <h2>Especificidad: Cómo se Calcula</h2>
+        <p>La especificidad es un sistema de puntuación que determina cuál regla CSS se aplica.</p>
+        <table>
+          <thead><tr><th>Sintaxis</th><th>Visualización</th></tr></thead>
+          <tbody>
+            <tr><td><code>p { color: gray; }</code></td><td><p style="color:gray;">Selector de elemento.</p></td></tr>
+            <tr><td><code>.clase { color: var(--accent); }</code></td><td><p style="color:var(--accent);">Selector de clase.</p></td></tr>
+            <tr><td><code>#id { color: var(--gold); }</code></td><td><p style="color:var(--gold);">Selector de ID.</p></td></tr>
+            <tr><td><code style="color:red;">style="color:red;"</code></td><td><p style="color:red;">Estilo en línea.</p></td></tr>
+          </tbody>
+        </table>
+        <div class="note">Ejemplo: <code>#banner .enlace:hover</code> tiene especificidad <strong>0,1,1,2</strong>.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <nav>
+     | <a href="index.html">Inicio</a>|
+      <a href="2.html">Siguiente</a>|
+    </nav>
+    <p>© 2025 Manual CSS - Alejandro</p>
+  </footer>
+</body>
+</html>

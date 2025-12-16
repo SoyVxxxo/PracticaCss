@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de CSS - Capítulo 8</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Manual de CSS</h1>
+    <h2 style="color: whitesmoke;">Capítulo 8: Texto, Caja, Fondo y Positioning</h2>
+    <nav class="toc">
+      <ul>
+        <li><a href="1.html">1</a></li>
+        <li><a href="2.html">2</a></li>
+        <li><a href="3.html">3</a></li>
+        <li><a href="4.html">4</a></li>
+        <li><a href="5.html">5</a></li>
+        <li><a href="6.html">6</a></li>
+        <li><a href="7.html">7</a></li>
+        <li><a href="8.html" class="active">8</a></li>
+        <li><a href="9.html">9</a></li>
+        <li><a href="10.html">10</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== Contenido principal ====== -->
+  <div class="container">
+    <main>
+      <!-- Texto y Tipografía -->
+      <section id="tipografia">
+        <h2>Texto y Tipografía</h2>
+        <p>Dominar la tipografía CSS contribuye a una mejor legibilidad, personalización y coherencia visual en múltiples dispositivos.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>color</code></td><td><p style="color:#ff0000;">Texto rojo.</p></td></tr>
+            <tr><td><code>font-family</code></td><td><p style="font-family:Arial, sans-serif;">Texto con Arial.</p></td></tr>
+            <tr><td><code>font-size</code></td><td><p style="font-size:20px;">Texto de 20px.</p></td></tr>
+            <tr><td><code>font-weight</code></td><td><p style="font-weight:bold;">Texto en negrita.</p></td></tr>
+            <tr><td><code>font-style</code></td><td><p style="font-style:italic;">Texto en cursiva.</p></td></tr>
+            <tr><td><code>font-variant</code></td><td><p style="font-variant:small-caps;">Texto en versalitas.</p></td></tr>
+            <tr><td><code>line-height</code></td><td><p style="line-height:1.6;">Texto con altura de línea 1.6.</p></td></tr>
+            <tr><td><code>letter-spacing</code></td><td><p style="letter-spacing:2px;">Espaciado entre letras.</p></td></tr>
+            <tr><td><code>word-spacing</code></td><td><p style="word-spacing:4px;">Espaciado entre palabras.</p></td></tr>
+            <tr><td><code>text-align</code></td><td><p style="text-align:justify;">Texto justificado.</p></td></tr>
+            <tr><td><code>text-transform</code></td><td><p style="text-transform:uppercase;">Texto en mayúsculas.</p></td></tr>
+            <tr><td><code>text-decoration</code></td><td><p style="text-decoration:underline;">Texto subrayado.</p></td></tr>
+            <tr><td><code>text-shadow</code></td><td><p style="text-shadow:1px 1px 3px #888;">Sombra de texto.</p></td></tr>
+            <tr><td><code>direction</code></td><td><p style="direction:rtl;">Dirección RTL.</p></td></tr>
+            <tr><td><code>unicode-bidi</code></td><td><p style="direction:rtl; unicode-bidi:bidi-override;">Texto con bidi-override.</p></td></tr>
+            <tr><td><code>white-space</code></td><td><p style="white-space:pre-line;">Texto con<br>pre-line.</p></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Modelo de Caja -->
+      <section id="caja">
+        <h2>Modelo de Caja</h2>
+        <p>Un buen manejo de caja previene errores de superposición, rebases y problemas de responsive. El sistema de propiedades lógicas refuerza el soporte multilingüe.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>width</code></td><td><div style="width:80%; background:#e0f2fe;">Width 80%</div></td></tr>
+            <tr><td><code>min-width</code></td><td><div style="min-width:320px; background:#fef3c7;">Min-width 320px</div></td></tr>
+            <tr><td><code>max-width</code></td><td><div style="max-width:1200px; background:#fee2e2;">Max-width 1200px</div></td></tr>
+            <tr><td><code>height</code></td><td><div style="height:300px; background:#e0f2fe;">Height 300px</div></td></tr>
+            <tr><td><code>margin</code></td><td><div style="margin:0 auto; background:#fef3c7;">Margin 0 auto</div></td></tr>
+            <tr><td><code>margin-bottom</code></td><td><div style="margin-bottom:10px; background:#fee2e2;">Margin-bottom 10px</div></td></tr>
+            <tr><td><code>padding</code></td><td><div style="padding:24px; background:#fef3c7;">Padding 24px</div></td></tr>
+            <tr><td><code>padding-right</code></td><td><div style="padding-right:2em; background:#e0f2fe;">Padding-right 2em</div></td></tr>
+            <tr><td><code>border</code></td><td><div style="border:1px solid #444; background:#fff; padding:5px;">Borde 1px sólido</div></td></tr>
+            <tr><td><code>border-top-style</code></td><td><div style="border-top-style:dashed; border-top-width:2px; border-top-color:#444; background:#fff; padding:5px;">Borde superior dashed</div></td></tr>
+            <tr><td><code>border-radius</code></td><td><div style="border-radius:10px; background:#e0f2fe; padding:5px;">Esquinas redondeadas</div></td></tr>
+            <tr><td><code>box-sizing</code></td><td><div style="box-sizing:border-box; width:200px; padding:20px; border:5px solid #333; background:#fef3c7;">Border-box</div></td></tr>
+            <tr><td><code>box-shadow</code></td><td><div style="box-shadow:2px 4px 12px #aaa; background:#fff; padding:5px;">Sombra de caja</div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Fondo y Color -->
+      <section id="fondo">
+        <h2>Fondo y Color</h2>
+        <p>Estas propiedades permiten crear fondos sofisticados y optimizar la adecuación visual según la imagen corporativa y el dispositivo.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>background</code></td><td><div style="background:#fff url('f.jpg'); height:60px;">Shorthand background</div></td></tr>
+            <tr><td><code>background-color</code></td><td><div style="background-color:#212121; color:#fff; padding:5px;">Fondo oscuro</div></td></tr>
+            <tr><td><code>background-image</code></td><td><div style="background-image:url('p.jpg'); height:60px;">Imagen de fondo</div></td></tr>
+            <tr><td><code>background-position</code></td><td><div style="background:url('p.jpg') no-repeat right; height:60px;">Posición: right</div></td></tr>
+            <tr><td><code>background-repeat</code></td><td><div style="background:url('p.jpg') no-repeat; height:60px;">Sin repetición</div></td></tr>
+            <tr><td><code>background-size</code></td><td><div style="background:url('p.jpg') no-repeat center; background-size:cover; height:60px;">Tamaño: cover</div></td></tr>
+            <tr><td><code>background-clip</code></td><td><div style="background:#fef3c7; border:6px solid #034694; padding:10px; background-clip:content-box;">Clip: content-box</div></td></tr>
+            <tr><td><code>opacity</code></td><td><div style="opacity:0.9; background:#e0f2fe; padding:5px;">Opacidad 0.9</div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Positioning -->
+      <section id="positioning">
+        <h2>Positioning</h2>
+        <p>Estas propiedades son clave para overlays, barras de navegación, modales y grids de imágenes.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>position</code></td><td><div style="position:sticky; top:0; background:#e0f2fe; padding:5px;">Sticky al top</div></td></tr>
+            <tr><td><code>top/right/bottom/left</code></td><td><div style="position:relative; top:20px; background:#fef3c7; padding:5px;">Top 20px</div></td></tr>
+            <tr><td><code>z-index</code></td><td><div style="position:relative; z-index:500; background:#fee2e2; padding:5px;">Z-index 500</div></td></tr>
+            <tr><td><code>float</code></td><td><div style="float:left; background:#e0f2fe; padding:5px;">Float left</div></td></tr>
+            <tr><td><code>clear</code></td><td><div style="clear:both; background:#fef3c7; padding:5px;">Clear both</div></td></tr>
+            <tr>
+              <td><code>inset</code></td>
+              <td>
+                <div style="position:relative; background:#f3f4f6; height:150px; margin:1rem; padding:1rem;">
+                  <div style="position:absolute; inset:10px 20px; background:#fee2e2; width:140px; height:80px; padding:5px;">
+                    Caja con inset
+                  </div>
+                  <p>Contenedor de referencia (position:relative).</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <nav>
+      | <a href="7.html">Anterior</a> |
+      <a href="8.html">Inicio</a> |
+      <a href="9.html">Siguiente</a> |
+    </nav>
+    <p>© 2025 Manual CSS - Alejandro</p>
+  </footer>
+</body>
+</html>

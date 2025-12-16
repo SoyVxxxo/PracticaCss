@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manual de CSS - Capítulo 10</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Manual de CSS</h1>
+    <h2 style="color: whitesmoke;">Capítulo 10: Buenas Prácticas y Conclusión</h2>
+    <nav class="toc">
+      <ul>
+        <li><a href="1.html">1</a></li>
+        <li><a href="2.html">2</a></li>
+        <li><a href="3.html">3</a></li>
+        <li><a href="4.html">4</a></li>
+        <li><a href="5.html">5</a></li>
+        <li><a href="6.html">6</a></li>
+        <li><a href="7.html">7</a></li>
+        <li><a href="8.html">8</a></li>
+        <li><a href="9.html">9</a></li>
+        <li><a href="10.html" class="active">10</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== Contenido principal ====== -->
+  <div class="container">
+    <main>
+      <!-- Buenas Prácticas CSS -->
+      <section id="buenas-practicas">
+        <h2>Buenas Prácticas CSS</h2>
+        <p>Adoptar buenas prácticas en CSS aborda la escalabilidad, legibilidad y mantenibilidad de los estilos, resultando en proyectos más robustos y fáciles de actualizar.</p>
+
+        <ul>
+          <li><strong>Modularidad:</strong> Separar estilos por componentes, evitar reglas globales excesivas.</li>
+          <li><strong>Naming Conventions:</strong> Usar metodologías como BEM (<code>.bloque__elemento--modificador</code>) para evitar colisiones.</li>
+          <li><strong>Evitar !important:</strong> Usar solo como excepción, ya que complica la depuración y la cascada.</li>
+          <li><strong>Uso de shorthand:</strong> Reduce líneas y errores repetidos.</li>
+          <li><strong>Variables CSS:</strong> <code>:root { --color: #333; }</code> facilita tematización y gestión de colores, espacios y fuentes.</li>
+          <li><strong>Media Queries agrupadas:</strong> Facilita el mantenimiento y el enfoque “mobile-first”.</li>
+          <li><strong>Selectores con baja especificidad:</strong> Facilita la sobrescritura y depuración.</li>
+          <li><strong>Prefijos automáticos:</strong> Usar herramientas como Autoprefixer para compatibilidad cross-browser.</li>
+          <li><strong>Documentar estilos complejos:</strong> Comentarios claros cerca de hacks o overrides.</li>
+          <li><strong>Eliminar código muerto:</strong> Mantener solo lo que se utiliza.</li>
+        </ul>
+
+        <div class="note">Implementar estas estrategias ayuda a minimizar errores, promover el trabajo en equipo y simplificar la evolución del diseño.</div>
+      </section>
+
+      <!-- Conclusión -->
+      <section id="conclusion">
+        <h2>Conclusión</h2>
+        <p>La comprensión profunda de las propiedades y reglas CSS discutidas aquí constituye la base de una maquetación y estilización web eficiente, profesional y adaptable.</p>
+        <p>El dominio de selectores, especificidad, modelos de caja, unidades, media queries, pseudoclases, pseudoelementos y nuevas arquitecturas como Flexbox y Grid es obligatorio para desarrolladores frontend competitivos.</p>
+        <p>El uso sistemático de buenas prácticas garantiza la escalabilidad y el éxito a largo plazo de cualquier proyecto de interfaz de usuario.</p>
+        <p>CSS continúa evolucionando rápido, incorporando nuevas especificaciones y prácticas. Por ello, es fundamental consultar frecuentemente la documentación de referencia, practicar con ejemplos reales y experimentar, garantizando así páginas responsivas, modernas y accesibles para todos los usuarios.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <nav>
+      | <a href="9.html">Anterior</a> |
+      <a href="10.html">Inicio</a> |
+      <a href="index.html">Finalizar</a> |
+    </nav>
+    <p>© 2025 Manual CSS - Alejandro</p>
+  </footer>
+</body>
+</html>

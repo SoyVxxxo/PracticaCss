@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de CSS - Capítulo 3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Manual de CSS</h1>
+    <h2 style="color: whitesmoke;">Capítulo 3: Pseudoelementos, Media Queries y Animaciones</h2>
+    <nav class="toc">
+      <ul>
+        <li><a href="1.html">1</a></li>
+        <li><a href="2.html">2</a></li>
+        <li><a href="3.html" class="active">3</a></li>
+        <li><a href="4.html">4</a></li>
+        <li><a href="5.html">5</a></li>
+        <li><a href="6.html">6</a></li>
+        <li><a href="7.html">7</a></li>
+        <li><a href="8.html">8</a></li>
+        <li><a href="9.html">9</a></li>
+        <li><a href="10.html">10</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== Contenido principal ====== -->
+  <div class="container">
+    <main>
+      <!-- Pseudoelementos -->
+      <section id="pseudoelementos">
+        <h2>Pseudoelementos CSS</h2>
+        <p>Los pseudoelementos permiten aplicar reglas a partes específicas de un elemento, como la primera línea o letra, o insertar contenido visual extra.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Sintaxis</th>
+              <th>Visualización</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>h1::before { content:"★ "; }</code></td><td><h1 style="position:relative;">★ Título con before</h1></td></tr>
+            <tr><td><code>li::after { content:" ➜"; }</code></td><td><ul><li>Elemento con after ➜</li></ul></td></tr>
+            <tr><td><code>p::first-line { color: var(--accent); }</code></td><td><p style="color:var(--accent);">Primera línea azul Chelsea.<br>Segunda línea normal.</p></td></tr>
+            <tr><td><code>blockquote::first-letter { font-size:2rem; }</code></td><td><blockquote style="font-size:1rem;"><span style="font-size:2rem;">E</span>jemplo capitalización.</blockquote></td></tr>
+            <tr><td><code>::selection { background: var(--gold); }</code></td><td><p>Selecciona este texto para ver el efecto.</p></td></tr>
+            <tr><td><code>li::marker { color: var(--accent-2); }</code></td><td><ul style="list-style-type:disc; color:var(--accent-2);"><li>Viñeta personalizada</li></ul></td></tr>
+            <tr><td><code>input::placeholder { color: gray; }</code></td><td><input type="text" placeholder="Texto sugerido"></td></tr>
+          </tbody>
+        </table>
+
+        <div class="tip">Estas herramientas permiten realizar efectos visuales y decorativos avanzados sin alterar el contenido semántico del HTML.</div>
+      </section>
+
+      <!-- Media Queries -->
+      <section id="mediaqueries">
+        <h2>Media Queries: Diseño Adaptativo</h2>
+        <p>Las media queries son fundamentales para el diseño responsive, permitiendo adaptar el diseño a distintos tamaños y características de pantalla.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>width, min-width</td><td><code>@media (max-width: 600px)</code></td></tr>
+            <tr><td>height, min-height</td><td><code>@media (min-height: 700px)</code></td></tr>
+            <tr><td>orientation</td><td><code>@media (orientation: landscape)</code></td></tr>
+            <tr><td>resolution</td><td><code>@media (min-resolution: 2dppx)</code></td></tr>
+            <tr><td>pointer, hover</td><td><code>@media (hover: hover)</code></td></tr>
+          </tbody>
+        </table>
+
+        <pre><code>@media (max-width: 600px) {
+  body { font-size: 1.2rem; }
+}</code></pre>
+
+        <div class="note">Este fragmento aumenta el tamaño de la fuente en móviles, mejorando la accesibilidad. Es común combinar múltiples condiciones con <code>and</code> y <code>or</code>, así como emplear <code>@media print</code> para preparar estilos de impresión.</div>
+      </section>
+
+      <!-- Animaciones -->
+      <section id="animaciones">
+        <h2>Animaciones CSS</h2>
+        <p>Las animaciones CSS permiten la transición secuencial de propiedades de un estado a otro, generando dinámicas visuales activas y atractivas sin JavaScript.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad / Regla</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>@keyframes</code></td><td><code>@keyframes desplazamiento { ... }</code></td></tr>
+            <tr><td><code>animation-name</code></td><td><code>animation-name: desplazamiento;</code></td></tr>
+            <tr><td><code>animation-duration</code></td><td><code>animation-duration: 2s;</code></td></tr>
+            <tr><td><code>animation-timing-function</code></td><td><code>linear, ease-in, steps(4)</code></td></tr>
+            <tr><td><code>animation-delay</code></td><td><code>animation-delay: 1s;</code></td></tr>
+            <tr><td><code>animation-iteration-count</code></td><td><code>infinite, 3</code></td></tr>
+            <tr><td><code>animation-direction</code></td><td><code>normal, alternate</code></td></tr>
+            <tr><td><code>animation-fill-mode</code></td><td><code>forwards, backwards</code></td></tr>
+            <tr><td><code>animation-play-state</code></td><td><code>paused, running</code></td></tr>
+          </tbody>
+        </table>
+
+        <pre><code>@keyframes rotar {
+  from { transform: rotate(0deg);}
+  to { transform: rotate(360deg);}
+}
+
+.logo {
+  animation: rotar 2s linear infinite;
+}</code></pre>
+
+        <div class="tip">La animación rota el elemento <code>.logo</code> indefinidamente, con velocidad constante. Las animaciones CSS son ligeras, no requieren scripting, y se manejan completamente por el motor de renderizado del navegador.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <nav>
+      | <a href="2.html">Anterior</a> |
+      <a href="3.html">Inicio</a> |
+      <a href="4.html">Siguiente</a> |
+    </nav>
+    <p>© 2025 Manual CSS - Alejandro</p>
+  </footer>
+</body>
+</html>

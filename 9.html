@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manual de CSS - Capítulo 9</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <h1>Manual de CSS</h1>
+    <h2 style="color: whitesmoke;">Capítulo 9: Interactividad, Flexbox, Grid, Animación y Media queries</h2>
+    <nav class="toc">
+      <ul>
+        <li><a href="1.html">1</a></li>
+        <li><a href="2.html">2</a></li>
+        <li><a href="3.html">3</a></li>
+        <li><a href="4.html">4</a></li>
+        <li><a href="5.html">5</a></li>
+        <li><a href="6.html">6</a></li>
+        <li><a href="7.html">7</a></li>
+        <li><a href="8.html">8</a></li>
+        <li><a href="9.html" class="active">9</a></li>
+        <li><a href="10.html">10</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ====== Contenido principal ====== -->
+  <div class="container">
+    <main>
+      <!-- Interactividad y Accesibilidad -->
+      <section id="interactividad-accesibilidad">
+        <h2>Interactividad y Accesibilidad</h2>
+        <p>Son importantes para mejorar la usabilidad en navegadores, pantallas táctiles y ayudas técnicas.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>cursor</code></td><td><button style="cursor:pointer;">Cursor: pointer</button></td></tr>
+            <tr><td><code>pointer-events</code></td><td><div style="pointer-events:none; background:#fef3c7; padding:6px;">Sin eventos (none)</div></td></tr>
+            <tr><td><code>user-select</code></td><td><p style="user-select:none;">No seleccionable</p></td></tr>
+            <tr><td><code>outline</code></td><td><button style="outline:2px dotted red;">Foco accesible</button></td></tr>
+            <tr><td><code>caret-color</code></td><td><input type="text" placeholder="Cursor naranja" style="caret-color:orange;"></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Flexbox -->
+      <section id="flexbox">
+        <h2>Flexbox</h2>
+        <p>Flexbox optimiza la alineación y la distribución modular en una sola dimensión.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>display</code></td><td><div style="display:flex; gap:.5rem;"><span>flex</span><span>inline-flex</span></div></td></tr>
+            <tr><td><code>flex-direction</code></td><td><div style="display:flex; flex-direction:row; gap:.5rem;"><div style="background:#e0f2fe;">row</div><div style="background:#e0f2fe;">row</div></div></td></tr>
+            <tr><td><code>flex-wrap</code></td><td><div style="display:flex; flex-wrap:wrap; width:180px; gap:6px;"><div style="background:#fef3c7; width:80px;">A</div><div style="background:#fef3c7; width:80px;">B</div><div style="background:#fef3c7; width:80px;">C</div></div></td></tr>
+            <tr><td><code>justify-content</code></td><td><div style="display:flex; justify-content:space-between; background:#eef; padding:6px;"><span>izq</span><span>centro</span><span>der</span></div></td></tr>
+            <tr><td><code>align-items</code></td><td><div style="display:flex; align-items:center; height:60px; gap:6px;"><div style="background:#fee2e2;">X</div><div style="background:#fee2e2; align-self:flex-end;">Y</div></div></td></tr>
+            <tr><td><code>gap</code></td><td><div style="display:flex; gap:1rem;"><div style="background:#e0f2fe;">Item</div><div style="background:#e0f2fe;">Item</div></div></td></tr>
+            <tr><td><code>flex-grow</code></td><td><div style="display:flex; gap:6px;"><div style="flex-grow:2; background:#fef3c7;">Grow 2</div><div style="flex-grow:1; background:#fef3c7;">Grow 1</div></div></td></tr>
+            <tr><td><code>flex-shrink</code></td><td><div style="display:flex; width:200px; gap:6px;"><div style="flex:0 1 160px; background:#e0f2fe;">Shrink 1</div><div style="flex:0 0 160px; background:#e0f2fe;">Shrink 0</div></div></td></tr>
+            <tr><td><code>flex-basis</code></td><td><div style="display:flex; gap:6px;"><div style="flex-basis:200px; background:#fee2e2;">200px</div><div style="flex-basis:100px; background:#fee2e2;">100px</div></div></td></tr>
+            <tr><td><code>order</code></td><td><div style="display:flex; gap:6px;"><div style="order:3; background:#e0f2fe;">3</div><div style="order:1; background:#e0f2fe;">1</div><div style="order:2; background:#e0f2fe;">2</div></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Grid -->
+      <section id="grid">
+        <h2>Grid</h2>
+        <p>CSS Grid es el sistema más flexible para layouts bidimensionales.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>display</code></td><td><div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;"><div style="background:#e0f2fe;">A</div><div style="background:#e0f2fe;">B</div></div></td></tr>
+            <tr><td><code>grid-template-columns</code></td><td><div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;"><div style="background:#fef3c7;">1</div><div style="background:#fef3c7;">2</div><div style="background:#fef3c7;">3</div></div></td></tr>
+            <tr><td><code>grid-template-rows</code></td><td><div style="display:grid; grid-template-rows:auto 1fr; grid-template-columns:1fr; height:120px;"><div style="background:#fee2e2;">auto</div><div style="background:#fee2e2;">1fr</div></div></td></tr>
+            <tr><td><code>gap</code></td><td><div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;"><div style="background:#e0f2fe; height:40px;"></div><div style="background:#e0f2fe; height:40px;"></div></div></td></tr>
+            <tr><td><code>grid-area</code></td><td><div style="display:grid; grid-template-columns:2fr 1fr; grid-template-areas:'main aside';"><div style="grid-area:main; background:#fef3c7;">main</div><div style="grid-area:aside; background:#fee2e2;">aside</div></div></td></tr>
+            <tr><td><code>grid-column / grid-row</code></td><td><div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;"><div style="grid-column:1 / span 2; background:#e0f2fe;">span 2</div><div style="background:#e0f2fe;">X</div><div style="background:#e0f2fe;">Y</div></div></td></tr>
+            <tr><td><code>justify-items</code></td><td><div style="display:grid; grid-template-columns:1fr 1fr; justify-items:center;"><div style="background:#fef3c7;">C</div><div style="background:#fef3c7;">C</div></div></td></tr>
+            <tr><td><code>align-items</code></td><td><div style="display:grid; grid-template-columns:1fr 1fr; align-items:end; height:80px;"><div style="background:#fee2e2; height:40px;">end</div><div style="background:#fee2e2; height:20px;">end</div></div></td></tr>
+            <tr><td><code>place-items</code></td><td><div style="display:grid; grid-template-columns:1fr 1fr; place-items:center; height:80px;"><div style="background:#e0f2fe; width:40px; height:20px;"></div><div style="background:#e0f2fe; width:40px; height:20px;"></div></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Animación y Transición -->
+      <section id="animacion-transicion">
+        <h2>Animación y Transición</h2>
+        <p>Combinadas, estas reglas añaden dinamismo profesional a la interfaz.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad / Regla</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>@keyframes</code></td><td><code>@keyframes girar { from{...} to{...} }</code></td></tr>
+            <tr><td><code>animation-name</code></td><td><code>animation-name: girar;</code></td></tr>
+            <tr><td><code>animation-duration</code></td><td><code>animation-duration: 2s;</code></td></tr>
+            <tr><td><code>animation-timing-function</code></td><td><code>ease, linear, steps(), cubic-bezier()</code></td></tr>
+            <tr><td><code>animation-delay</code></td><td><code>animation-delay: 0.5s;</code></td></tr>
+            <tr><td><code>animation-iteration-count</code></td><td><code>infinite, 3</code></td></tr>
+            <tr><td><code>animation-direction</code></td><td><code>normal, reverse, alternate</code></td></tr>
+            <tr><td><code>transition-property</code></td><td><code>transition-property: color;</code></td></tr>
+            <tr><td><code>transition-duration</code></td><td><code>transition-duration: 1s;</code></td></tr>
+            <tr><td><code>transition-timing-function</code></td><td><code>ease, linear, steps(), cubic-bezier()</code></td></tr>
+            <tr><td><code>transition-delay</code></td><td><code>transition-delay: 0.2s;</code></td></tr>
+          </tbody>
+        </table>
+
+        <pre><code>@keyframes rotar {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.logo {
+  animation: rotar 2s linear infinite;
+}
+button {
+  background: #333;
+  color: white;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+button:hover {
+  background: #ff6600;
+  color: #333;
+}</code></pre>
+      </section>
+
+      <!-- Media queries -->
+      <section id="media-queries">
+        <h2>Media queries</h2>
+        <p>Las media queries aseguran interfaces mobile-first y accesibles en tablets, PC y dispositivos grandes.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Ancho máximo/min</td><td><code>@media (max-width: 600px) { ... }</code></td></tr>
+            <tr><td>Alto mínimo</td><td><code>@media (min-height: 500px) { ... }</code></td></tr>
+            <tr><td>Orientación</td><td><code>@media (orientation: portrait) { ... }</code></td></tr>
+            <tr><td>Resolución</td><td><code>@media (min-resolution: 2dppx) { ... }</code></td></tr>
+            <tr><td>Impresión</td><td><code>@media print { ... }</code></td></tr>
+            <tr><td>Combinadas</td><td><code>@media (max-width: 900px) and (orientation: landscape) { ... }</code></td></tr>
+          </tbody>
+        </table>
+
+        <pre><code>@media (max-width: 600px) {
+  body { font-size: 1.1rem; }
+  nav ul { gap: 0.5rem; }
+}</code></pre>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <nav>
+      | <a href="8.html">Anterior</a> |
+      <a href="9.html">Inicio</a> |
+      <a href="10.html">Siguiente</a> |
+    </nav>
+    <p>© 2025 Manual CSS - Alejandro</p>
+  </footer>
+</body>
+</html>
